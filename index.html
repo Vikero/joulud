@@ -3,18 +3,19 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Jõululoo hargnemine – Eesti kodu lugu</title>
+<title>Eesti jõulude lugu – Prototüüp</title>
 <style>
-  * { box-sizing: border-box; margin: 0; padding: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
   body {
-    background: #09090b;
-    color: #fafafa;
+    background: #08080a;
+    color: #fff;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     display: flex;
     justify-content: center;
     overflow: hidden;
   }
 
+  /* Mobiiliraam arvutis vaatamiseks, telefonis täisekraan */
   .app-container {
     width: 100%;
     max-width: 430px;
@@ -36,9 +37,10 @@
     display: flex;
     flex-direction: column;
     justify-content: flex-end;
-    background: #18181b;
+    background: radial-gradient(circle at center, #251e16 0%, #0d0c0b 100%);
   }
 
+  /* Taustapilt */
   .slide-bg {
     position: absolute;
     inset: 0;
@@ -46,56 +48,74 @@
     height: 100%;
     object-fit: cover;
     z-index: 1;
-    filter: brightness(0.78);
+    filter: brightness(0.82);
     transition: transform 0.6s ease;
   }
 
+  /* Tume üleminek all servas, et pealkiri ja alltekst oleks loetavad */
   .gradient-overlay {
     position: absolute;
     inset: 0;
-    background: linear-gradient(to top, rgba(9,9,11,0.96) 0%, rgba(9,9,11,0.55) 45%, rgba(9,9,11,0.18) 100%);
+    background: linear-gradient(
+      to top,
+      rgba(8, 8, 10, 0.96) 0%,
+      rgba(8, 8, 10, 0.72) 38%,
+      rgba(8, 8, 10, 0.2) 65%,
+      rgba(8, 8, 10, 0.35) 100%
+    );
     z-index: 2;
   }
 
+  /* Ülemine sammu märge */
   .step-badge {
     position: absolute;
     top: 18px;
     left: 18px;
     z-index: 3;
     background: rgba(0, 0, 0, 0.55);
-    backdrop-filter: blur(10px);
-    padding: 6px 13px;
+    backdrop-filter: blur(8px);
+    padding: 6px 12px;
     border-radius: 20px;
     font-size: 12px;
-    font-weight: 600;
-    letter-spacing: 0.4px;
-    border: 1px solid rgba(255,255,255,0.16);
-    color: #f3c677;
+    letter-spacing: 0.5px;
+    border: 1px solid rgba(255,255,255,0.15);
+    color: #e5e5e5;
   }
 
-  /* 4 elementi peavaates: Pealkiri, Alltekst, Heli nupp, Veel nupp */
+  /* Alumine sisuala: 4 elementi (Pealkiri, Alltekst, Heli nupp, Veel nupp) */
   .bottom-ui {
     position: relative;
     z-index: 3;
-    padding: 24px 20px 32px;
+    padding: 20px 20px 30px;
   }
 
-  .slide-title {
-    font-size: 25px;
-    line-height: 1.22;
+  .era-tag {
+    color: #f3c677;
+    font-size: 12px;
     font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+  }
+
+  /* 1. Pealkiri */
+  .slide-title {
+    font-size: 24px;
+    line-height: 1.22;
     margin-bottom: 10px;
+    font-weight: 700;
     color: #ffffff;
   }
 
-  .slide-hook {
+  /* 2. Alltekst (nähtav konks) */
+  .slide-subtitle {
     font-size: 15px;
     line-height: 1.48;
-    color: #e4e4e7;
-    margin-bottom: 20px;
-    font-weight: 400;
+    color: #d4d4d8;
+    margin-bottom: 18px;
   }
 
+  /* 3. ja 4. Nupud: Heli ja Veel */
   .controls {
     display: flex;
     gap: 10px;
@@ -103,9 +123,9 @@
 
   .btn {
     flex: 1;
-    padding: 13px 16px;
+    padding: 13px 14px;
     border-radius: 14px;
-    border: 1px solid rgba(255,255,255,0.22);
+    border: 1px solid rgba(255,255,255,0.25);
     background: rgba(255,255,255,0.12);
     backdrop-filter: blur(12px);
     color: #fff;
@@ -121,7 +141,7 @@
   .btn:active { transform: scale(0.97); }
   .btn-primary {
     background: rgba(243, 198, 119, 0.22);
-    border-color: rgba(243, 198, 119, 0.5);
+    border-color: rgba(243, 198, 119, 0.55);
     color: #fde68a;
   }
   .btn.speaking {
@@ -130,16 +150,22 @@
     color: #fff;
   }
 
-  /* DETAILNE GALERIIVAADE ("Veel") */
+  .scroll-hint {
+    text-align: center;
+    font-size: 11px;
+    color: rgba(255,255,255,0.45);
+    margin-top: 12px;
+  }
+
+  /* DETAILNE GALERIIVAADE ("Veel" nupu alt) */
   .gallery-modal {
     position: fixed;
-    inset: 0;
-    margin: 0 auto;
+    top: 0;
+    bottom: 0;
     width: 100%;
     max-width: 430px;
-    height: 100dvh;
-    background: #09090b;
     z-index: 20;
+    background: #0c0c0e;
     display: flex;
     flex-direction: column;
     transform: translateX(100%);
@@ -149,36 +175,37 @@
     transform: translateX(0);
   }
 
-  .gallery-top {
+  .gallery-header {
     display: flex;
-    justify-content: space-between;
     align-items: center;
+    justify-content: space-between;
     padding: 16px 18px;
-    background: rgba(9,9,11,0.9);
+    background: rgba(18, 18, 22, 0.95);
     border-bottom: 1px solid rgba(255,255,255,0.1);
     z-index: 5;
   }
-  .gallery-chapter-title {
-    font-size: 14px;
+  .gallery-header-title {
+    font-size: 15px;
     font-weight: 600;
     color: #f3c677;
-    max-width: 78%;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
+    padding-right: 12px;
   }
-  .close-gallery {
-    background: rgba(255,255,255,0.14);
-    border: none;
+  .back-btn {
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.2);
     color: #fff;
-    width: 34px;
-    height: 34px;
-    border-radius: 50%;
-    font-size: 18px;
+    padding: 7px 13px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
     cursor: pointer;
+    flex-shrink: 0;
   }
 
-  /* Horisontaalne piltide lehitsemine */
+  /* Horisontaalne keritav pildigalerii */
   .gallery-track {
     flex: 1;
     display: flex;
@@ -196,312 +223,283 @@
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    padding: 16px;
+    padding: 16px 18px;
     position: relative;
+    background: radial-gradient(circle at center, #1e1914 0%, #0c0c0e 100%);
   }
 
-  .gallery-item img {
-    max-width: 100%;
-    max-height: 62dvh;
-    border-radius: 12px;
+  .gallery-img-wrap {
+    width: 100%;
+    max-height: 62vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 12px 35px rgba(0,0,0,0.7);
+    border: 1px solid rgba(255,255,255,0.12);
+    background: #16161a;
+  }
+
+  .gallery-img-wrap img {
+    width: 100%;
+    height: 100%;
+    max-height: 62vh;
     object-fit: contain;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.7);
-    background: #18181b;
+    display: block;
   }
 
   .gallery-caption {
     margin-top: 14px;
+    text-align: center;
     font-size: 13px;
     line-height: 1.45;
-    color: #d4d4d8;
-    text-align: center;
-    padding: 0 12px;
+    color: #cbd5e1;
+    padding: 0 8px;
   }
 
   .gallery-dots {
     display: flex;
     justify-content: center;
-    gap: 6px;
-    padding: 8px 0;
+    gap: 7px;
+    padding: 10px 0 6px;
   }
   .dot {
     width: 7px;
     height: 7px;
     border-radius: 50%;
     background: rgba(255,255,255,0.25);
+    transition: background 0.2s, transform 0.2s;
   }
   .dot.active {
     background: #f3c677;
-    width: 18px;
-    border-radius: 4px;
+    transform: scale(1.25);
   }
 
-  .gallery-bottom-bar {
-    padding: 14px 18px 28px;
-    background: rgba(18,18,21,0.96);
+  /* Galerii alumine juhtriba: Heli + Tekst ja viited */
+  .gallery-footer {
+    padding: 12px 18px 26px;
+    background: rgba(18, 18, 22, 0.98);
     border-top: 1px solid rgba(255,255,255,0.1);
     display: flex;
     gap: 10px;
-    z-index: 5;
   }
 
-  /* TEKSTI JA VIIDETE SAHTEL */
-  .text-drawer {
+  /* Eraldi nupu alt avanev teksti ja viidete sahtel */
+  .text-sheet {
     position: absolute;
     left: 0;
     right: 0;
     bottom: 0;
     max-height: 78dvh;
     overflow-y: auto;
-    z-index: 15;
-    background: rgba(20, 20, 24, 0.98);
+    z-index: 30;
+    background: rgba(22, 22, 26, 0.98);
     backdrop-filter: blur(18px);
     border-top: 1px solid rgba(243, 198, 119, 0.35);
-    border-radius: 24px 24px 0 0;
+    border-radius: 22px 22px 0 0;
     padding: 22px 20px 34px;
     transform: translateY(105%);
     transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
   }
-  .text-drawer.open {
+  .text-sheet.open {
     transform: translateY(0);
   }
-  .drawer-header {
+  .sheet-top {
     display: flex;
     justify-content: space-between;
     align-items: center;
     margin-bottom: 14px;
   }
-  .drawer-heading {
+  .sheet-title {
     font-size: 16px;
     font-weight: 700;
     color: #f3c677;
   }
-  .drawer-story {
-    font-size: 15.5px;
+  .close-sheet {
+    background: rgba(255,255,255,0.15);
+    border: none;
+    color: #fff;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    font-size: 16px;
+    cursor: pointer;
+  }
+  .sheet-story {
+    font-size: 16px;
     line-height: 1.65;
-    color: #f4f4f5;
-    margin-bottom: 18px;
+    color: #f1f5f9;
+    margin-bottom: 20px;
   }
-  .drawer-refs-box {
+  .sheet-refs {
     border-top: 1px solid rgba(255,255,255,0.12);
-    padding-top: 12px;
-  }
-  .drawer-refs-label {
-    font-size: 11px;
-    text-transform: uppercase;
-    letter-spacing: 0.8px;
-    color: #a1a1aa;
-    margin-bottom: 6px;
-    font-weight: 600;
-  }
-  .drawer-refs {
+    padding-top: 14px;
     font-size: 13px;
     line-height: 1.5;
-    color: #d4d4d8;
+    color: #94a3b8;
+  }
+  .sheet-refs strong {
+    color: #cbd5e1;
+    display: block;
+    margin-bottom: 4px;
   }
 </style>
 </head>
 <body>
 
-<div class="app-container" id="feed"></div>
+<div class="app-container" id="mainFeed"></div>
 
-<!-- GALERII JA LUGEMISVAADE -->
+<!-- DETAILNE GALERIIVAADE -->
 <div class="gallery-modal" id="galleryModal">
-  <div class="gallery-top">
-    <span class="gallery-chapter-title" id="galleryChapterTitle">Peatükk</span>
-    <button class="close-gallery" onclick="closeGallery()">✕</button>
+  <div class="gallery-header">
+    <span class="gallery-header-title" id="galleryTitle">Peatükk</span>
+    <button class="back-btn" onclick="closeGallery()">← Tagasi</button>
   </div>
 
   <div class="gallery-track" id="galleryTrack"></div>
   <div class="gallery-dots" id="galleryDots"></div>
 
-  <div class="gallery-bottom-bar">
-    <button class="btn" id="galleryAudioBtn" onclick="toggleAudio(activeChapterIndex, this)">🔊 Kuula lugu</button>
-    <button class="btn btn-primary" onclick="toggleTextDrawer()">📖 Tekst ja viited</button>
+  <div class="gallery-footer">
+    <button class="btn" id="galleryAudioBtn" onclick="toggleAudio(activeChapterIndex)">🔊 Kuula</button>
+    <button class="btn btn-primary" onclick="openTextSheet()">📖 Tekst ja viited</button>
   </div>
 
-  <div class="text-drawer" id="textDrawer">
-    <div class="drawer-header">
-      <span class="drawer-heading" id="drawerHeading">Lugu ja allikad</span>
-      <button class="close-gallery" onclick="toggleTextDrawer()">✕</button>
+  <!-- Eraldi nupu all avanev tekst ja viited -->
+  <div class="text-sheet" id="textSheet">
+    <div class="sheet-top">
+      <span class="sheet-title" id="sheetTitle">Lugu ja allikad</span>
+      <button class="close-sheet" onclick="closeTextSheet()">✕</button>
     </div>
-    <p class="drawer-story" id="drawerStory"></p>
-    <div class="drawer-refs-box">
-      <div class="drawer-refs-label">Allikad ja viited</div>
-      <p class="drawer-refs" id="drawerRefs"></p>
-    </div>
+    <p class="sheet-story" id="sheetStory"></p>
+    <div class="sheet-refs" id="sheetRefs"></div>
   </div>
 </div>
 
 <script>
 const chapters = [
   {
-    badge: "1 / 6 · 6. detsember",
+    era: "6. detsember · Talvine nigulapäev",
     title: "Päev, mil Nigul needis jõed kinni",
-    hook: "Kogu Euroopa ootab 6. detsembril püha Nikolause kingitusi. Miks valitseb Eestis sel päeval vaikus – ja kellele me selle rolli ära andsime?",
-    story: "Vaata seda vana talvist ikooni või karget jäätunud jõge. Eesti rahvakalendris on kuues detsember talvine nigulapäev – vaikne piiripunkt Setumaal ja Peipsimaal, kus püha Nikolaus ehk Mikul paneb vetele kaane peale ja kuulutab päris talve algust. Mujal Euroopas toob just tema sel ööl lastele maiustusi. Eestis jäi aga piiskop Nikolaus vaikselt tagaplaanile, sest tema lärmaka ja maagilise töö oli siin juba kuu aega varem ära teinud keegi teine.",
+    subtitle: "Kogu Euroopa ootab 6. detsembril püha Nikolause kingitusi. Miks valitseb Eestis sel päeval vaikus – ja kellele me selle rolli ära andsime?",
+    story: "Vaata seda vana altarimaali ja pühakukuju. Eesti rahvakalendris on kuues detsember talvine nigulapäev – vaikne piiripunkt Setumaal ja Peipsimaal, kus püha Nikolaus ehk Mikul paneb vetele kaane peale ja kuulutab päris talve algust. Mujal Euroopas toob just tema sel ööl lastele maiustusi. Eestis jäi aga piiskop Nikolaus vaikselt tagaplaanile, sest tema lärmaka ja maagilise töö oli siin juba kuu aega varem ära teinud keegi teine.",
     refs: "Eesti rahvakalendri andmebaas BERTA (Talvine nigulapäev); Mall Hiiemäe, Eesti rahvakalender VI.",
-    mainImg: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Icon_c_1500_St_Nicholas.JPG/800px-Icon_c_1500_St_Nicholas.JPG",
-    gallery: [
-      {
-        src: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Icon_c_1500_St_Nicholas.JPG/800px-Icon_c_1500_St_Nicholas.JPG",
-        caption: "Püha Nikolaus imetegudega (u 1500, Stockholmi Rahvusmuuseum)"
-      },
-      {
-        src: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/Niguliste_church.altar.jpg/800px-Niguliste_church.altar.jpg",
-        caption: "Hermen Rode Niguliste kiriku peaaltar Tallinnas (1478–1481)"
-      },
-      {
-        src: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/22/Niguliste_altarpiece.jpg/960px-Niguliste_altarpiece.jpg",
-        caption: "Avatud Niguliste peaaltar pühakute ja Nikolause stseenidega"
-      }
+    images: [
+      { src: "assets/images/ch1-1.jpg", caption: "Hermen Rode Niguliste kiriku peaaltar Tallinnas (1478–1481) – püha Nikolaus kaupmeeste ja meremeeste kaitsjana." },
+      { src: "assets/images/ch1-2.jpg", caption: "Niguliste altari detail: piiskop Nikolaus ja keskaegse Tallinna pühakukultus." },
+      { src: "assets/images/ch1-3.jpg", caption: "Hermen Rode altariretaabli suletud vaade Niguliste muuseumis." }
     ]
   },
   {
-    badge: "2 / 6 · 10. november",
+    era: "10. november · Hingedeaeg ja piiskop Martin",
     title: "Kas mardisandid on jõuluvana kadunud kaksikvennad?",
-    hook: "Novembris kolistavad meie ukse taga tahmased mardisandid. Tegelikult on nad sama 4. sajandi piiskopipärimuse ja esivanemate hingede saadikud.",
-    story: "Sellel pildil on pahupidi kasukates ja maskides sanditajad – vaatepilt, mis tundub täna nagu sügisene karneval. Tegelikult jagas Eesti rahvapärimus kahe neljanda sajandi piiskopi, püha Martini ja püha Nikolause rollid omavahel ära. Novembrikuine mardipäev lõpetas hingedeaja ning tõi tuppa esivanemate hinged, kes tõid karjaõnne, kuid küsisid ka aru. Kui Kesk-Euroopas käis piiskop Nikolausega kaasas sarviline karistaja Krampus, siis meil tegid selle raputava töö ära just mardi- ja kadrisandid.",
+    subtitle: "Novembris kolistavad meie ukse taga tahmased mardisandid. Tegelikult on nad sama 4. sajandi piiskopipärimuse ja esivanemate hingede saadikud.",
+    story: "Sellel fotol on pahupidi kasukates ja maskides sanditajad – vaatepilt, mis tundub täna nagu sügisene karneval. Tegelikult jagas Eesti rahvapärimus kahe neljanda sajandi piiskopi, püha Martini ja püha Nikolause rollid omavahel ära. Novembrikuine mardipäev lõpetas hingedeaja ning tõi tuppa esivanemate hinged, kes tõid karjaõnne, kuid küsisid ka aru. Kui Kesk-Euroopas käis piiskop Nikolausega kaasas sarviline karistaja Krampus, siis meil tegid selle raputava töö ära just mardi- ja kadrisandid.",
     refs: "Ülo Tedre, Eesti pulmad ja rahvakalender; Eesti Rahva Muuseumi (ERM) mardisantide fotokogu.",
-    mainImg: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/53/Estonian_Mardisandid.jpg/800px-Estonian_Mardisandid.jpg",
-    gallery: [
-      {
-        src: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/53/Estonian_Mardisandid.jpg/800px-Estonian_Mardisandid.jpg",
-        caption: "Eesti mardisandid tumedates rõivastes ja maskides (2021)"
-      },
-      {
-        src: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/26/Mardip%C3%A4ev.jpg/960px-Mardip%C3%A4ev.jpg",
-        caption: "Peeter Allik, „Mardipäev“ (1989, Tartu Kunstimuuseum)"
-      }
+    images: [
+      { src: "assets/images/ch2-1.jpg", caption: "Eesti mardisandid pahupidi kasukates – esivanemate hingede ja karjaõnne saadikud." }
     ]
   },
   {
-    badge: "3 / 6 · Keskaeg ja 1441",
+    era: "Keskaeg · Tallinn 1441 ja Alpid",
     title: "Miks me põletasime oma esimese kuuse ära?",
-    hook: "1441. aastal tantsisid Tallinna kaupmehed Raekoja platsil kuuse ümber ja panid selle siis põlema. Samal ajal hoidis Euroopa lapsi hirmul sarviline deemon.",
+    subtitle: "1441. aastal tantsisid Tallinna kaupmehed Raekoja platsil kuuse ümber ja panid selle siis põlema. Samal ajal hoidis Euroopa lapsi hirmul sarviline deemon.",
     story: "Kõrvuti seisavad siin kaks keskaegset maailma: Läänemere kaubalinn Tallinn ja Kesk-Euroopa Alpid. Kui Tallinna Mustpeade vennaskond püstitas tuhat nelisada nelikümmend üks Raekoja platsile avaliku jõulupuu ja süütas selle peo lõpus elujõu märgiks põlema, liideti Alpides püha Nikolaus eelkristlike talvedeemonitega. Nii sündis kettidega kolistav Krampus – aus meeldetuletus, et pime aeg nõuab silmitsi seismist oma varjupoolega. Hollandis sündis samast pühakust aga heatahtlik Sinterklaas, kes rändas üle ookeani Ameerikasse.",
     refs: "Tallinna Linnaarhiiv (Mustpeade vennaskonna 1441. aasta arveraamatud); Al Ridenour, The Krampus and the Old, Dark Christmas.",
-    mainImg: "https://upload.wikimedia.org/wikipedia/commons/6/64/Krampus-Postkarte_um_1900.jpg",
-    gallery: [
-      {
-        src: "https://upload.wikimedia.org/wikipedia/commons/6/64/Krampus-Postkarte_um_1900.jpg",
-        caption: "Ajalooline postkaart „Gruß vom Krampus“ (u 1900)"
-      },
-      {
-        src: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/10/Mikul%C3%A1%C5%A1_a_Krampus_1901.jpg/640px-Mikul%C3%A1%C5%A1_a_Krampus_1901.jpg",
-        caption: "Püha Nikolaus ja Krampus koos (1901. aasta postkaart)"
-      },
-      {
-        src: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9f/Krampus_1900s_2.jpg/800px-Krampus_1900s_2.jpg",
-        caption: "Krampus ja lapsed sajandivahetuse postkaardil"
-      }
+    images: [
+      { src: "assets/images/ch3-1.jpg", caption: "Ajalooline postkaart „Gruss vom Krampus“ – Alpide sarviline talvedeemon vitsa ja korviga." },
+      { src: "assets/images/ch3-2.jpg", caption: "Püha Nikolaus (Mikuláš) ja Krampus 1901. aasta pühadekaardil – valguse ja varju koostöö." },
+      { src: "assets/images/ch3-3.jpg", caption: "20. sajandi alguse postkaart: Krampus tuletab meelde, et talv nõuab ausat enesevaatlust." }
     ]
   },
   {
-    badge: "4 / 6 · 16.–19. sajand",
+    era: "16.–19. sajand · Reformatsioon ja Põhjala",
     title: "Kuidas üks munk nihutas jõulud kuu lõppu",
-    hook: "Martin Luther tahtis pühakud unustada, kuid kinkis meile hoopis küünaldega kodukuuse. Põhjamaadelt hiilisid aga akna taha taluhaldjad.",
-    story: "Vaata seda üheksateistkümnenda sajandi gravüüri küünaldega ehitud kodukuusest ja väikesest halli habemega majahaldjast. Kuueteistkümnendal sajandil lõhkus Martin Lutheri usupuhastus katoliikliku pühakutekultuse ja tõstis kingituste jagamise kuuendalt detsembrilt jõululaupäevale. Saksamaal sündis küünaldega kodukuusk ja ilmalik Weihnachtsmann. Põhjamaades sulandus kingitooja aga talu hoidva majahaldja Tomtega. Kui need kaks hoovust mõisate ja koolide kaudu Eestisse jõudsid, sai meie pime detsember endale lõpuks sooja valguse ja sussi sisse piiluvad päkapikud.",
-    refs: "The Illustrated London News (1848, kuninganna Victoria ja prints Alberti kuusegravüür); Jenny Nyströmi Tomte-illustratsioonid.",
-    mainImg: "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/Christmas_Tree_1848.jpg/800px-Christmas_Tree_1848.jpg",
-    gallery: [
-      {
-        src: "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/Christmas_Tree_1848.jpg/800px-Christmas_Tree_1848.jpg",
-        caption: "Kuninganna Victoria ja prints Albert jõulukuuse ees (1848)"
-      },
-      {
-        src: "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d3/Tomten_-_Title_page_1881.jpg/800px-Tomten_-_Title_page_1881.jpg",
-        caption: "Jenny Nyströmi illustratsioon majahaldjast „Tomten“ (1881)"
-      },
-      {
-        src: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Jenny_Nystr%C3%B6m_-_Gr%C3%B6tstunden.jpg/800px-Jenny_Nystr%C3%B6m_-_Gr%C3%B6tstunden.jpg",
-        caption: "Jenny Nyström, „Pudrutund“ (Tomte jõulupudruga)"
-      }
+    subtitle: "Martin Luther tahtis pühakud unustada, kuid kinkis meile hoopis küünaldega kodukuuse. Põhjamaadelt hiilisid aga akna taha taluhaldjad.",
+    story: "Vaata neid üheksateistkümnenda sajandi lõpu illustratsioone halli habemega taluhaldjast. Kuueteistkümnendal sajandil lõhkus Martin Lutheri usupuhastus katoliikliku pühakutekultuse ja tõstis kingituste jagamise kuuendalt detsembrilt jõululaupäevale. Saksamaal sündis küünaldega kodukuusk ja ilmalik Weihnachtsmann. Põhjamaades sulandus kingitooja aga talu hoidva majahaldja Tomtega. Kui need kaks hoovust mõisate ja koolide kaudu Eestisse jõudsid, sai meie pime detsember endale lõpuks sooja valguse ja sussi sisse piiluvad päkapikud.",
+    refs: "Jenny Nyströmi Tomte-illustratsioonid; Moritz von Schwindi Herr Winter (1847); The Illustrated London News (1848).",
+    images: [
+      { src: "assets/images/ch4-1.jpg", caption: "Jenny Nyströmi jõulukaart (u 1899): Põhjala majahaldjas Tomte, kellest said meie päkapikud." },
+      { src: "assets/images/ch4-2.jpg", caption: "Jenny Nyström „God Jul“ – talu ja kodu hoidev haldjas keset lumist talveööd." },
+      { src: "assets/images/ch4-3.jpg", caption: "Põhjala päkapikupärimus tõi Eesti laste aknalauale salajase jõuluootuse." }
     ]
   },
   {
-    badge: "5 / 6 · Muinasaeg ja Yule",
+    era: "Muinasaeg · Talvine pööripäev (Yule)",
     title: "Sinu suus kõlab siiani muinaspõhja pööripäeva loits",
-    hook: "Enne kuuski ja piiskoppe oli siin vaid pimedus, mida murdis pööripäevatuli. Miks me ütleme siiani „jõulud“, mitte „Kristuse sünd“?",
-    story: "Siin ei ole ühtegi punast kuube ega poeketti – on vaid õlgedega kaetud talutoa põrand ja sarviline jõulusokk. Eesti sõna jõulud on muinaspõhja laen, mis ulatub tagasi eelkristlikku talvepööripäeva ehk Yule’i. See oli aasta kõige hapram hetk, mil pimedus murdus ja päike hakkas tagasi tulema. Toas hoiti tuld kogu öö, lauale jäeti toit esivanemate hingedele ning viljakust ja nalja tõi tallu jõulusokk. See ei olnud ostupüha, vaid vaikne ellujäämisrituaal keset talve südant.",
-    refs: "Matthias Johann Eisen, Eesti uuem mütoloogia; Olaus Magnus, Historia de Gentibus Septentrionalibus (1555).",
-    mainImg: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/Olaus_Magnus_-_Tengild_and_his_men.jpg/800px-Olaus_Magnus_-_Tengild_and_his_men.jpg",
-    gallery: [
-      {
-        src: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/Olaus_Magnus_-_Tengild_and_his_men.jpg/800px-Olaus_Magnus_-_Tengild_and_his_men.jpg",
-        caption: "Olaus Magnus, Põhjala talvine maastik ja põhjapõdrad (1555)"
-      },
-      {
-        src: "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b1/Olaus_Magnus_-_On_the_Youth%E2%80%99s_Snow_Castles.jpg/960px-Olaus_Magnus_-_On_the_Youth%E2%80%99s_Snow_Castles.jpg",
-        caption: "Olaus Magnus, Põhjala talvised pööripäevamängud (1555)"
-      }
+    subtitle: "Enne kuuski ja piiskoppe oli siin vaid pimedus, mida murdis pööripäevatuli. Miks me ütleme siiani „jõulud“, mitte „Kristuse sünd“?",
+    story: "Vaata neid kuueteistkümnenda sajandi puulõikeid Põhjala kargest talvest. Eesti sõna jõulud on muinaspõhja laen, mis ulatub tagasi eelkristlikku talvepööripäeva ehk Yule’i. See oli aasta kõige hapram hetk, mil pimedus murdus ja päike hakkas tagasi tulema. Toas hoiti tuld kogu öö, lauale jäeti toit esivanemate hingedele ning viljakust ja nalja tõi tallu jõulusokk. See ei olnud ostupüha, vaid vaikne ellujäämisrituaal keset talve südant.",
+    refs: "Matthias Johann Eisen, Eesti uuem mütoloogia; Olaus Magnus, Historia de Gentibus Septentrionalibus (1555); ERM-i jõuluõlgede ja jõulusoku kogud.",
+    images: [
+      { src: "assets/images/ch5-1.jpg", caption: "Olaus Magnuse 1555. aasta puulõige Põhjala talverituaalidest ja lumekindlustest." },
+      { src: "assets/images/ch5-2.jpg", caption: "Põhjala talvine elu ja kogunemised jääl (Olaus Magnus, Historia de Gentibus Septentrionalibus, 1555)." }
     ]
   },
   {
-    badge: "6 / 6 · 1896 – Tänapäev",
+    era: "1896 – Tänapäev · Eesti kodu",
     title: "Keda sa täna õhtul tegelikult oma lauda kutsud?",
-    hook: "1896. aastal astus Audru-Malla koolimajja esimene Eesti jõuluvana. Täna istuvad kõik need tuhat aastat sinu elutoas koos.",
-    story: "Kui sa täna õhtul oma elutoas küünla süütad, siis peatu hetkeks. Sinu laual on muistse pööripäeva verivorst ja suus muinaspõhja Yule’i nimi. Toanurgas särab Saksa reformatsiooni kuusk, aknalaual tegutseb Skandinaavia taluhaldjas ning uksele koputab neljanda sajandi Väike-Aasia piiskopist ja Ameerika reklaamidest sündinud jõuluvana. Isegi Nõukogude aja näärisurve ei suutnud seda sidet lõhkuda. Meie jõulud ei ole laenatud pealispind – see on tuhandeaastane vaikne kindlus keset pimedust.",
-    refs: "Eesti Rahvusarhiiv (1920.–1930. aastate Eesti jõulufotod); Thomas Nasti illustratsioonid (Harper’s Weekly, 1881).",
-    mainImg: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/Merry_Old_Santa_Claus%2C_by_Thomas_Nast%2C_1881.jpg/800px-Merry_Old_Santa_Claus%2C_by_Thomas_Nast%2C_1881.jpg",
-    gallery: [
-      {
-        src: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/Merry_Old_Santa_Claus%2C_by_Thomas_Nast%2C_1881.jpg/800px-Merry_Old_Santa_Claus%2C_by_Thomas_Nast%2C_1881.jpg",
-        caption: "Thomas Nast, „Merry Old Santa Claus“ (Harper’s Weekly, 1881)"
-      },
-      {
-        src: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/Santa%27s_Portrait_TNast_1881.jpg/800px-Santa%27s_Portrait_TNast_1881.jpg",
-        caption: "Thomas Nast, Jõuluvana portree (1881)"
-      }
+    subtitle: "1896. aastal astus Audru-Malla koolimajja esimene Eesti jõuluvana. Täna istuvad kõik need tuhat aastat sinu elutoas koos.",
+    story: "Kui sa täna õhtul oma elutoas küünla süütad, siis peatu hetkeks. Sinu laual on muistse pööripäeva verivorst ja suus muinaspõhja Yule’i nimi. Toanurgas särab Saksa reformatsiooni kuusk, aknalaual tegutseb Skandinaavia taluhaldjas ning uksele koputab neljanda sajandi Väike-Aasia piiskopist ja Ameerika illustratsioonidest sündinud jõuluvana. Isegi Nõukogude aja näärisurve ei suutnud seda sidet lõhkuda. Meie jõulud ei ole laenatud pealispind – see on tuhandeaastane vaikne kindlus keset pimedust.",
+    refs: "Thomas Nasti illustratsioonid (Harper’s Weekly, 1881); Eesti Rahvusarhiiv; ERR Novaatori arhiiviülevaade (Millal asendus jõulusokk jõuluvanaga?).",
+    images: [
+      { src: "assets/images/ch6-1.jpg", caption: "Thomas Nast „Merry Old Santa Claus“ (1881) – Saksa Weihnachtsmanni ja Hollandi Sinterklaasi sulam." },
+      { src: "assets/images/ch6-2.jpg", caption: "Thomas Nasti 1881. aasta portree jõuluvanast, mis kujundas üleilmse pühadekuju." }
     ]
   }
 ];
 
-const feed = document.getElementById('feed');
 let activeChapterIndex = 0;
 let speakingChapterIndex = null;
 
-// Renderdame peavaate slaidid (4 elementi: pealkiri, alltekst, heli nupp, veel nupp)
+/* 1. Renderda peavaate 6 slaidi */
+const mainFeed = document.getElementById("mainFeed");
 chapters.forEach((ch, idx) => {
-  const sec = document.createElement('section');
-  sec.className = 'slide';
-  sec.innerHTML = `
-    <img class="slide-bg" src="${ch.mainImg}" alt="${ch.title}" loading="lazy">
+  const slide = document.createElement("section");
+  slide.className = "slide";
+  slide.innerHTML = `
+    <img class="slide-bg" src="${ch.images[0].src}" alt="${ch.title}" onerror="this.style.display='none'">
     <div class="gradient-overlay"></div>
-    <div class="step-badge">${ch.badge}</div>
+    <div class="step-badge">${idx + 1} / ${chapters.length}</div>
     <div class="bottom-ui">
+      <div class="era-tag">${ch.era}</div>
       <h2 class="slide-title">${ch.title}</h2>
-      <p class="slide-hook">${ch.hook}</p>
+      <p class="slide-subtitle">${ch.subtitle}</p>
       <div class="controls">
-        <button class="btn feed-audio-btn" data-idx="${idx}" onclick="toggleAudio(${idx})">🔊 Kuula</button>
-        <button class="btn btn-primary" onclick="openGallery(${idx})">🖼️ Veel (${ch.gallery.length})</button>
+        <button class="btn main-audio-btn" id="main-audio-${idx}" onclick="toggleAudio(${idx})">🔊 Kuula</button>
+        <button class="btn btn-primary" onclick="openGallery(${idx})">🖼️ Veel (${ch.images.length})</button>
       </div>
+      ${idx === 0 ? '<div class="scroll-hint">Libista üles, et lugu hargneks ↑</div>' : ''}
     </div>
   `;
-  feed.appendChild(sec);
+  mainFeed.appendChild(slide);
 });
 
-// Helilugeri juhtimine (töötab sünkroonis peavaates ja galeriis)
-function updateAudioButtonsUI() {
-  document.querySelectorAll('.feed-audio-btn').forEach(btn => {
-    const idx = parseInt(btn.getAttribute('data-idx'), 10);
-    if (speakingChapterIndex === idx) {
-      btn.classList.add('speaking');
-      btn.innerHTML = '⏹ Peata';
-    } else {
-      btn.classList.remove('speaking');
-      btn.innerHTML = '🔊 Kuula';
-    }
-  });
-
-  const gBtn = document.getElementById('galleryAudioBtn');
-  if (speakingChapterIndex === activeChapterIndex) {
-    gBtn.classList.add('speaking');
-    gBtn.innerHTML = '⏹ Peata heli';
-  } else {
-    gBtn.classList.remove('speaking');
-    gBtn.innerHTML = '🔊 Kuula lugu';
+/* 2. Helilugeri juhtimine (töötab nii peavaates kui galeriis) */
+function toggleAudio(idx) {
+  if (window.speechSynthesis.speaking && speakingChapterIndex === idx) {
+    stopAudio();
+    return;
   }
+  stopAudio();
+
+  const utterance = new SpeechSynthesisUtterance(chapters[idx].story);
+  utterance.lang = "et-EE";
+  utterance.rate = 0.94;
+
+  utterance.onstart = () => {
+    speakingChapterIndex = idx;
+    updateAudioButtons();
+  };
+  utterance.onend = () => {
+    speakingChapterIndex = null;
+    updateAudioButtons();
+  };
+  utterance.onerror = () => {
+    speakingChapterIndex = null;
+    updateAudioButtons();
+  };
+
+  window.speechSynthesis.speak(utterance);
 }
 
 function stopAudio() {
@@ -509,105 +507,97 @@ function stopAudio() {
     window.speechSynthesis.cancel();
   }
   speakingChapterIndex = null;
-  updateAudioButtonsUI();
+  updateAudioButtons();
 }
 
-function toggleAudio(index) {
-  if (speakingChapterIndex === index && window.speechSynthesis.speaking) {
-    stopAudio();
-    return;
+function updateAudioButtons() {
+  document.querySelectorAll(".main-audio-btn").forEach((btn, idx) => {
+    if (speakingChapterIndex === idx) {
+      btn.classList.add("speaking");
+      btn.innerHTML = "⏹ Peata";
+    } else {
+      btn.classList.remove("speaking");
+      btn.innerHTML = "🔊 Kuula";
+    }
+  });
+
+  const galBtn = document.getElementById("galleryAudioBtn");
+  if (speakingChapterIndex === activeChapterIndex) {
+    galBtn.classList.add("speaking");
+    galBtn.innerHTML = "⏹ Peata";
+  } else {
+    galBtn.classList.remove("speaking");
+    galBtn.innerHTML = "🔊 Kuula";
   }
-
-  stopAudio();
-
-  const utterance = new SpeechSynthesisUtterance(chapters[index].story);
-  utterance.lang = 'et-EE';
-  utterance.rate = 0.95;
-
-  utterance.onstart = () => {
-    speakingChapterIndex = index;
-    updateAudioButtonsUI();
-  };
-
-  utterance.onend = () => {
-    speakingChapterIndex = null;
-    updateAudioButtonsUI();
-  };
-
-  utterance.onerror = () => {
-    speakingChapterIndex = null;
-    updateAudioButtonsUI();
-  };
-
-  window.speechSynthesis.speak(utterance);
 }
 
-// Galerii avamine ("Veel" nupp)
-function openGallery(index) {
-  activeChapterIndex = index;
-  const ch = chapters[index];
+/* Peavaate kerimisel peata heli, kui liikuda teisele peatükile */
+mainFeed.addEventListener("scroll", () => {
+  const currentSlide = Math.round(mainFeed.scrollTop / window.innerHeight);
+  if (speakingChapterIndex !== null && speakingChapterIndex !== currentSlide) {
+    stopAudio();
+  }
+});
 
-  document.getElementById('galleryChapterTitle').innerText = ch.title;
-  document.getElementById('drawerHeading').innerText = ch.title;
-  document.getElementById('drawerStory').innerText = ch.story;
-  document.getElementById('drawerRefs').innerText = ch.refs;
-  document.getElementById('textDrawer').classList.remove('open');
+/* 3. Detailne galeriivaade ("Veel" nupu alt) */
+function openGallery(idx) {
+  activeChapterIndex = idx;
+  const ch = chapters[idx];
 
-  const track = document.getElementById('galleryTrack');
-  const dots = document.getElementById('galleryDots');
-  track.innerHTML = '';
-  dots.innerHTML = '';
+  document.getElementById("galleryTitle").innerText = ch.title;
+  document.getElementById("sheetTitle").innerText = ch.title;
+  document.getElementById("sheetStory").innerText = ch.story;
+  document.getElementById("sheetRefs").innerHTML = `<strong>Allikad ja viited:</strong> ${ch.refs}`;
 
-  ch.gallery.forEach((imgObj, i) => {
-    const item = document.createElement('div');
-    item.className = 'gallery-item';
+  const track = document.getElementById("galleryTrack");
+  const dots = document.getElementById("galleryDots");
+  track.innerHTML = "";
+  dots.innerHTML = "";
+
+  ch.images.forEach((imgObj, i) => {
+    const item = document.createElement("div");
+    item.className = "gallery-item";
     item.innerHTML = `
-      <img src="${imgObj.src}" alt="${imgObj.caption}">
-      <p class="gallery-caption">${imgObj.caption}</p>
+      <div class="gallery-img-wrap">
+        <img src="${imgObj.src}" alt="${imgObj.caption}" onerror="this.parentElement.innerHTML='<div style=padding:40px;color:#94a3b8;text-align:center>Pilt puudub kaustast:<br>${imgObj.src}</div>'">
+      </div>
+      <div class="gallery-caption">${imgObj.caption}</div>
     `;
     track.appendChild(item);
 
-    const dot = document.createElement('div');
-    dot.className = i === 0 ? 'dot active' : 'dot';
+    const dot = document.createElement("div");
+    dot.className = i === 0 ? "dot active" : "dot";
     dots.appendChild(dot);
   });
 
   track.scrollLeft = 0;
-  updateAudioButtonsUI();
-  document.getElementById('galleryModal').classList.add('open');
+  updateAudioButtons();
+  closeTextSheet();
+  document.getElementById("galleryModal").classList.add("open");
 }
 
 function closeGallery() {
-  document.getElementById('galleryModal').classList.remove('open');
-  document.getElementById('textDrawer').classList.remove('open');
+  closeTextSheet();
+  document.getElementById("galleryModal").classList.remove("open");
 }
 
-function toggleTextDrawer() {
-  document.getElementById('textDrawer').classList.toggle('open');
-}
-
-// Galerii täpikeste uuendamine horisontaalsel kerimisel
-document.getElementById('galleryTrack').addEventListener('scroll', (e) => {
-  const track = e.target;
-  const slideWidth = track.clientWidth;
+/* Galeriis piltide lehitsemise täppide uuendamine (heli mängib samal ajal edasi) */
+document.getElementById("galleryTrack").addEventListener("scroll", function() {
+  const slideWidth = this.clientWidth;
   if (!slideWidth) return;
-  const activeDot = Math.round(track.scrollLeft / slideWidth);
-  document.querySelectorAll('#galleryDots .dot').forEach((d, i) => {
-    d.classList.toggle('active', i === activeDot);
+  const activeDot = Math.round(this.scrollLeft / slideWidth);
+  document.querySelectorAll("#galleryDots .dot").forEach((d, i) => {
+    d.classList.toggle("active", i === activeDot);
   });
 });
 
-// Kui peavaates keritakse teisele slaidile, peatame eelmise slaidi heli
-let scrollTimeout;
-feed.addEventListener('scroll', () => {
-  clearTimeout(scrollTimeout);
-  scrollTimeout = setTimeout(() => {
-    const currentSlide = Math.round(feed.scrollTop / feed.clientHeight);
-    if (speakingChapterIndex !== null && speakingChapterIndex !== currentSlide) {
-      stopAudio();
-    }
-  }, 120);
-});
+/* 4. Teksti ja viidete sahtel galerii sees */
+function openTextSheet() {
+  document.getElementById("textSheet").classList.add("open");
+}
+function closeTextSheet() {
+  document.getElementById("textSheet").classList.remove("open");
+}
 </script>
 </body>
 </html>
