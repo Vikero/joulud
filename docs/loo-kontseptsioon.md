@@ -63,7 +63,23 @@ Need on **uurimisviited**, mitte märge, et raamatud oleks tervikuna läbi töö
 - **Kontrollida allikast:** Tallinna 1441. aasta kuuse täpne tõlgendus, 1896. aasta „esimese jõuluvana” väide, Lutheri mõju kingipäeva nihkele, Eesti päkapiku ja Põhjala haldjate seos.
 - **Mitte lukustada veel:** peatükkide arv, järjestus, kalendripõhine struktuur ega mardipäeva eraldi peatükk.
 
-## 8. Järgmine praktiline samm
+## 8. Teose kavandatav maht ja arendusetapid
+
+**Toimetuslik eesmärk:** mitte täita etteantud lehekülgede arvu, vaid leida piisavalt tugevaid ajaloolisi avastusi, mis väärivad eraldi peatükki. Iga avastus peab olema lugejale üllatav, Eesti ja Euroopa seostes tähenduslik ning allikatega kontrollitav.
+
+| Etapp | Esialgne maht | Orienteeruv tööaeg |
+| --- | --- | --- |
+| Piloot: 3 tugevat avastust | 15–25 mobiilset ekraanivaadet | 2–3 nädalat |
+| Tervikteos: 8–12 avastust | 60–90 ekraanivaadet | 2–4 kuud osalise tööajaga |
+| Laiendatud teos | 120–180 ekraanivaadet | 6–9 kuud |
+
+Tervikteose esialgne põhijutustuse siht on umbes **5000–8000 sõna**, millele lisanduvad vabatahtlikud süvakihid, pildiallkirjad ja viited. Ekraanivaade ei võrdu tavapärase trükiraamatu leheküljega.
+
+**Suurimad ajariskid:** tõeliselt uute seoste leidmine ja tõendamine, ajalooliste väidete kontroll, illustratsioonide valik ning kasutusõigused; tehniline prototüüp on juba olemas.
+
+**Otsustusvärav pärast pilooti:** jätkata suurema teosega ainult siis, kui kolm esimest avastust on sisuliselt veenvad ja mobiilne jutustus töötab. Peatükkide arvu ja tähtaegu ei lukustata enne allikauuringut.
+
+## 9. Järgmine praktiline samm
 
 Koostada **üks tõenduspõhine avastuskaart**: väide/küsimus → Eesti algallikas → Euroopa võrdlus → mis on kindel ja mis hüpotees → võimalik ajalooline pilt → 40–60-sõnaline jutustus. Alustada mardipäeva / püha Martini / Nikolause võrdlusest **ainult siis, kui allikatest ilmneb tõesti üllatav ja kontrollitav seos**.
 
