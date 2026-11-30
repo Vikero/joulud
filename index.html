@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Eesti jõulude lugu – Prototüüp</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #0d0d0d;
+    color: #fff;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    display: flex;
+    justify-content: center;
+  }
+
+  /* Mobiiliraam arvutis vaatamiseks, telefonis täisekraan */
+  .app-container {
+    width: 100%;
+    max-width: 430px;
+    height: 100dvh;
+    overflow-y: scroll;
+    scroll-snap-type: y mandatory;
+    position: relative;
+    background: #111;
+    box-shadow: 0 0 40px rgba(0,0,0,0.8);
+  }
+  .app-container::-webkit-scrollbar { display: none; }
+
+  .slide {
+    width: 100%;
+    height: 100dvh;
+    scroll-snap-align: start;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    background: #1a1816;
+  }
+
+  /* Taustapilt */
+  .slide-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 1;
+    filter: brightness(0.82);
+    transition: transform 0.6s ease;
+  }
+
+  /* Tume üleminek all servas, et pealkiri loetav oleks */
+  .gradient-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.94) 0%, rgba(0,0,0,0.45) 45%, rgba(0,0,0,0.18) 100%);
+    z-index: 2;
+  }
+
+  /* Ülemine edenemisriba */
+  .step-badge {
+    position: absolute;
+    top: 18px;
+    left: 18px;
+    z-index: 3;
+    background: rgba(0, 0, 0, 0.58);
+    backdrop-filter: blur(8px);
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    letter-spacing: 0.5px;
+    border: 1px solid rgba(255,255,255,0.18);
+  }
+
+  /* Alumine sisuala */
+  .bottom-ui {
+    position: relative;
+    z-index: 3;
+    padding: 24px 20px 34px;
+  }
+
+  .era-tag {
+    color: #f3c677;
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+  }
+
+  h1, h2 {
+    font-size: 26px;
+    line-height: 1.2;
+    margin-bottom: 18px;
+    font-weight: 700;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.6);
+  }
+
+  /* Pöidlanupud */
+  .controls {
+    display: flex;
+    gap: 10px;
+  }
+
+  .btn {
+    flex: 1;
+    padding: 13px 16px;
+    border-radius: 14px;
+    border: 1px solid rgba(255,255,255,0.25);
+    background: rgba(255,255,255,0.14);
+    backdrop-filter: blur(12px);
+    color: #fff;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: background 0.2s, transform 0.1s;
+  }
+  .btn:active { transform: scale(0.97); }
+  .btn.speaking {
+    background: #d97706;
+    border-color: #fbbf24;
+  }
+
+  /* Peidetud tekstikaart (Bottom Sheet) */
+  .story-drawer {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 5;
+    background: rgba(20, 20, 22, 0.96);
+    backdrop-filter: blur(16px);
+    border-top: 1px solid rgba(255,255,255,0.18);
+    border-radius: 24px 24px 0 0;
+    padding: 24px 22px 36px;
+    transform: translateY(105%);
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .story-drawer.open {
+    transform: translateY(0);
+  }
+
+  .drawer-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+  }
+  .drawer-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: #f3c677;
+  }
+  .close-btn {
+    background: rgba(255,255,255,0.15);
+    border: none;
+    color: #fff;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    font-size: 18px;
+    cursor: pointer;
+  }
+  .story-text {
+    font-size: 16px;
+    line-height: 1.6;
+    color: #e5e5e5;
+    margin-bottom: 18px;
+  }
+  .scroll-hint {
+    text-align: center;
+    font-size: 12px;
+    color: rgba(255,255,255,0.55);
+    margin-top: 14px;
+  }
+</style>
+</head>
+<body>
+
+<div class="app-container" id="feed">
+
+  <!-- 1. SLAID: Kodune kuusepuu (Victoria ja Albert, 1848) -->
+  <section class="slide">
+    <img class="slide-bg" src="https://commons.wikimedia.org/wiki/Special:FilePath/Christmas_Tree_1848.jpg" alt="Kodune jõulukuusk küünlavalgel">
+    <div class="gradient-overlay"></div>
+    <div class="step-badge">1 / 5</div>
+    <div class="bottom-ui">
+      <div class="era-tag">24. detsember · Eesti kodu</div>
+      <h1>Üks tuba, tuhat aastat</h1>
+      <div class="controls">
+        <button class="btn" onclick="toggleDrawer(0)">📖 Loe lugu</button>
+        <button class="btn audio-btn" onclick="speakStory(0, this)">🔊 Kuula</button>
+      </div>
+      <div class="scroll-hint">Libista üles, et rännata ajas tagasi ↑</div>
+    </div>
+    <div class="story-drawer" id="drawer-0">
+      <div class="drawer-header">
+        <span class="drawer-title">Üks tuba, tuhat aastat</span>
+        <button class="close-btn" onclick="toggleDrawer(0)">✕</button>
+      </div>
+      <p class="story-text" id="text-0">Tavaline Eesti jõuluõhtu on tegelikult tuhandeaastane rännak. Meie elutoas saavad ühel õhtul kokku muinaspõhja pööripäev, neljanda sajandi Väike-Aasia piiskop, Saksa mõisakultuur ja Skandinaavia haldjad.</p>
+      <button class="btn audio-btn" onclick="speakStory(0, this)">🔊 Kuula seda lugu</button>
+    </div>
+  </section>
+
+  <!-- 2. SLAID: Muinasaeg ja Yule (Olaus Magnus, 1555) -->
+  <section class="slide">
+    <img class="slide-bg" src="https://commons.wikimedia.org/wiki/Special:FilePath/Olaus_Magnus_-_On_the_Service_of_Ghosts.jpg" alt="Põhjala pööripäev ja hinged">
+    <div class="gradient-overlay"></div>
+    <div class="step-badge">2 / 5</div>
+    <div class="bottom-ui">
+      <div class="era-tag">Muinasaeg · Yule</div>
+      <h2>Valguse ootus ja jõulusokk</h2>
+      <div class="controls">
+        <button class="btn" onclick="toggleDrawer(1)">📖 Loe lugu</button>
+        <button class="btn audio-btn" onclick="speakStory(1, this)">🔊 Kuula</button>
+      </div>
+    </div>
+    <div class="story-drawer" id="drawer-1">
+      <div class="drawer-header">
+        <span class="drawer-title">Valguse ootus ja jõulusokk</span>
+        <button class="close-btn" onclick="toggleDrawer(1)">✕</button>
+      </div>
+      <p class="story-text" id="text-1">Meie sõna jõulud pärineb muinaspõhja talvepööripäevast Yule. Enne kuusepuud toodi tuppa õled, hoiti tuld kogu öö ja jäeti toit esivanemate hingedele. Viljakust ja nalja tõi tallu sarviline jõulusokk.</p>
+      <button class="btn audio-btn" onclick="speakStory(1, this)">🔊 Kuula seda lugu</button>
+    </div>
+  </section>
+
+  <!-- 3. SLAID: Püha Nikolaus ja Krampus (1900. aastate kaart) -->
+  <section class="slide">
+    <img class="slide-bg" src="https://commons.wikimedia.org/wiki/Special:FilePath/Gruss_vom_Krampus.jpg" alt="Püha Nikolaus ja Krampus">
+    <div class="gradient-overlay"></div>
+    <div class="step-badge">3 / 5</div>
+    <div class="bottom-ui">
+      <div class="era-tag">Keskaeg · 1441</div>
+      <h2>Piiskop Nikolaus, Krampus ja Tallinna kuusk</h2>
+      <div class="controls">
+        <button class="btn" onclick="toggleDrawer(2)">📖 Loe lugu</button>
+        <button class="btn audio-btn" onclick="speakStory(2, this)">🔊 Kuula</button>
+      </div>
+    </div>
+    <div class="story-drawer" id="drawer-2">
+      <div class="drawer-header">
+        <span class="drawer-title">Piiskop Nikolaus ja Tallinna kuusk</span>
+        <button class="close-btn" onclick="toggleDrawer(2)">✕</button>
+      </div>
+      <p class="story-text" id="text-2">Keskajal tõi Läänemere kaubatee Tallinna püha Nikolause kultuse ja 1441. aasta esimese linnaväljakukuuse, Kagu-Eestis aga tähistati talvist nigulapäeva. Kui Alpides saatis piiskoppi sarviline Krampus, siis meil täitsid hirmutaja rolli mardi- ja kadrisandid.</p>
+      <button class="btn audio-btn" onclick="speakStory(2, this)">🔊 Kuula seda lugu</button>
+    </div>
+  </section>
+
+  <!-- 4. SLAID: Saksa Weihnachtsmann ja Põhjala päkapikud (Jenny Nyström) -->
+  <section class="slide">
+    <img class="slide-bg" src="https://commons.wikimedia.org/wiki/Special:FilePath/Jenny_Nystr%C3%B6m_-_Gr%C3%B6tstunden.jpg" alt="Põhjala majahaldjas Tomte pudrukausiga">
+    <div class="gradient-overlay"></div>
+    <div class="step-badge">4 / 5</div>
+    <div class="bottom-ui">
+      <div class="era-tag">16.–19. sajand · Saksamaa ja Põhjala</div>
+      <h2>Kodukuusk ja Põhjala päkapikud</h2>
+      <div class="controls">
+        <button class="btn" onclick="toggleDrawer(3)">📖 Loe lugu</button>
+        <button class="btn audio-btn" onclick="speakStory(3, this)">🔊 Kuula</button>
+      </div>
+    </div>
+    <div class="story-drawer" id="drawer-3">
+      <div class="drawer-header">
+        <span class="drawer-title">Kodukuusk ja Põhjala päkapikud</span>
+        <button class="close-btn" onclick="toggleDrawer(3)">✕</button>
+      </div>
+      <p class="story-text" id="text-3">16. sajandi reformatsioon nihutas kingitused jõululaupäevale ning sünnitas Saksamaal koduse küünaldega kuuse ja ilmaliku Weihnachtsmanni. 19. sajandi lõpus jõudsid need mõisate ja koolide kaudu Eestisse, tuues Skandinaavia majahaldjate kaudu kaasa ka päkapikud.</p>
+      <button class="btn audio-btn" onclick="speakStory(3, this)">🔊 Kuula seda lugu</button>
+    </div>
+  </section>
+
+  <!-- 5. SLAID: Tänapäevase jõuluvana sünd (Thomas Nast, 1881) -->
+  <section class="slide">
+    <img class="slide-bg" src="https://commons.wikimedia.org/wiki/Special:FilePath/Merry_Old_Santa_Claus,_by_Thomas_Nast,_1881.jpg" alt="Thomas Nasti jõuluvana 1881">
+    <div class="gradient-overlay"></div>
+    <div class="step-badge">5 / 5</div>
+    <div class="bottom-ui">
+      <div class="era-tag">1896 – Tänapäev</div>
+      <h2>Eesti jõuluvana sünd ja püsimine</h2>
+      <div class="controls">
+        <button class="btn" onclick="toggleDrawer(4)">📖 Loe lugu</button>
+        <button class="btn audio-btn" onclick="speakStory(4, this)">🔊 Kuula</button>
+      </div>
+    </div>
+    <div class="story-drawer" id="drawer-4">
+      <div class="drawer-header">
+        <span class="drawer-title">Eesti jõuluvana sünd ja püsimine</span>
+        <button class="close-btn" onclick="toggleDrawer(4)">✕</button>
+      </div>
+      <p class="story-text" id="text-4">Esimene jõuluvana käis Eestis 1896. aastal Audru-Malla koolis, asendades tasapisi lärmaka jõulusoku. Kuigi 1930ndatel sai ta Ameerika Santa Clausi eeskujul punase kuue ja pidi nõukogude ajal näärikuube kandma, jäi Eesti jõuluõhtu südameks ikka vaikne rahu ja pere.</p>
+      <button class="btn audio-btn" onclick="speakStory(4, this)">🔊 Kuula seda lugu</button>
+    </div>
+  </section>
+
+</div>
+
+<script>
+  let currentSpeakingBtn = null;
+
+  function toggleDrawer(index) {
+    const drawer = document.getElementById('drawer-' + index);
+    drawer.classList.toggle('open');
+  }
+
+  function speakStory(index, btnElement) {
+    if (!('speechSynthesis' in window)) {
+      alert('Sinu brauser ei toeta sisseehitatud kõnesünteesi.');
+      return;
+    }
+
+    if (window.speechSynthesis.speaking) {
+      window.speechSynthesis.cancel();
+      if (currentSpeakingBtn) {
+        currentSpeakingBtn.classList.remove('speaking');
+        currentSpeakingBtn.innerHTML = '🔊 Kuula';
+      }
+      if (currentSpeakingBtn === btnElement) {
+        currentSpeakingBtn = null;
+        return;
+      }
+    }
+
+    const text = document.getElementById('text-' + index).innerText;
+    const utterance = new SpeechSynthesisUtterance(text);
+    utterance.lang = 'et-EE';
+    utterance.rate = 0.95;
+
+    utterance.onstart = () => {
+      currentSpeakingBtn = btnElement;
+      btnElement.classList.add('speaking');
+      btnElement.innerHTML = '⏹ Peata';
+    };
+
+    utterance.onend = () => {
+      btnElement.classList.remove('speaking');
+      btnElement.innerHTML = '🔊 Kuula';
+      currentSpeakingBtn = null;
+    };
+
+    utterance.onerror = () => {
+      btnElement.classList.remove('speaking');
+      btnElement.innerHTML = '🔊 Kuula';
+      currentSpeakingBtn = null;
+    };
+
+    window.speechSynthesis.speak(utterance);
+  }
+
+  document.getElementById('feed').addEventListener('scroll', () => {
+    if ('speechSynthesis' in window && window.speechSynthesis.speaking) {
+      window.speechSynthesis.cancel();
+      if (currentSpeakingBtn) {
+        currentSpeakingBtn.classList.remove('speaking');
+        currentSpeakingBtn.innerHTML = '🔊 Kuula';
+        currentSpeakingBtn = null;
+      }
+    }
+    document.querySelectorAll('.story-drawer.open').forEach(d => d.classList.remove('open'));
+  });
+</script>
+
+</body>
+</html>
