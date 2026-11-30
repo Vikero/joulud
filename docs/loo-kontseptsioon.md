@@ -56,6 +56,9 @@ Need on **uurimisviited**, mitte märge, et raamatud oleks tervikuna läbi töö
 - Võimalikud 2–3 sisulist kõrvalrada, mis tulevad põhijutustusse tagasi; vältida lõputut valikupuud.
 - Äriversioonis kontrollida piltide, tekstide ja heli õigusi; avalik repo ei tähenda automaatselt avatud litsentsi.
 
+
+**Tehniline teostus:** [tehniline-kontseptsioon.md](./tehniline-kontseptsioon.md) — arhitektuur, sisumudel, navigeerimine, pildid, heli ja arendusetapid.
+
 ## 7. Mida senises prototüübis ümber vaadata
 
 - **Säilitada:** „Jõgi ja lisajõed”, pildikesksus, süvakiht, kuulamisvõimalus, Eesti ja Euroopa ühendamine.
