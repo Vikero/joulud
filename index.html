@@ -372,6 +372,22 @@
   .ref-list li {
     margin-bottom: 4px;
   }
+
+  /* Proloog: üks sissejuhatav ekraan enne olemasolevaid peatükke */
+  .prologue-slide {
+    background: radial-gradient(ellipse at 50% 18%, #283b4c 0%, #111b29 42%, #08090f 100%);
+    justify-content: center;
+    padding: 36px 28px 28px;
+    gap: 18px;
+  }
+  .prologue-kicker { color: var(--gold); letter-spacing: .18em; text-transform: uppercase; font-size: 11px; }
+  .prologue-slide h1 { font-size: clamp(30px, 8vw, 43px); line-height: 1.1; font-weight: 750; }
+  .prologue-subtitle { font-size: 16px; color: var(--gold); }
+  .prologue-copy { overflow-y: auto; min-height: 0; font-size: 15px; line-height: 1.65; color: #e5e7eb; }
+  .prologue-copy p + p { margin-top: 12px; }
+  .prologue-copy strong { color: #fff; }
+  .prologue-start { flex-shrink: 0; width: 100%; min-height: 48px; }
+  @media (max-height: 640px) { .prologue-slide { padding-top: 18px; padding-bottom: 16px; gap: 10px; } }
 </style>
 </head>
 <body>
@@ -710,6 +726,23 @@ let activeSpeakingBtn = null;
 
 // Renderdame peavaate
 const mainFeed = document.getElementById('mainFeed');
+
+mainFeed.insertAdjacentHTML('beforeend', `
+  <section class="chapter-slide prologue-slide" id="prologue" aria-labelledby="prologueTitle">
+    <div class="prologue-kicker">Proloog</div>
+    <h1 id="prologueTitle">Kes koputab uksele?</h1>
+    <div class="prologue-subtitle">Ehk kelle jõulud nüüd on?</div>
+    <div class="prologue-copy">
+      <p>Detsembri alguses koputab Luksemburgis uksele Kleeschen. Piiskopimüts peas ja sau käes, toob ta lastele kingitusi.</p>
+      <p>Aga meie kodus pole sellega jõulud veel läbi. Mõne nädala pärast tuleb Eestist tuttav jõuluvana — punases kuues, kingikott kaasas.</p>
+      <p>Lapsel tekib täiesti mõistlik küsimus: <strong>kumb neist on päris?</strong></p>
+      <p>Miks saabub üks kingitooja kuuendal detsembril ja teine jõuluõhtul? Miks ootavad mõned lapsed hoopis Christkindi, Sinterklaasi või Befanat?</p>
+      <p>Vastuseid otsides viivad jäljed Väike-Aasiasse, Euroopa keskaegsetesse linnadesse, põhjamaistesse kodudesse ja vanadesse ajalehepiltidesse. Mõni seos on dokumenteeritud, mõni alles mõistatus.</p>
+      <p><strong>Kes need külalised on — ja kuidas nad kõik meie jõuluõhtule jõudsid?</strong></p>
+    </div>
+    <button class="btn btn-primary prologue-start" type="button" onclick="document.getElementById('mainFeed').children[1].scrollIntoView({behavior:'smooth',block:'start'})">Alusta teekonda ↓</button>
+  </section>
+`);
 CHAPTERS.forEach((ch, idx) => {
   const artSrc = makeArtSVG(ch.heroPalette, ch.heroMotif, ch.heroLabel);
   const section = document.createElement('section');
