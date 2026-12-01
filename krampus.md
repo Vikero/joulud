@@ -10,6 +10,21 @@ Kristlikus tõlgenduses ei ole Krampus pühakuga võrdväärne vastane: ta allub
 
 Krampuse eelkristlik päritolu on võimalik, kuid sarved ja loomanahad ei tõenda katkematut paganlikku traditsiooni. Eristada tuleb dokumenteeritud ajalugu ja hilisemaid päritoluteooriaid.
 
+## Päritolu ja kujunemislugu
+
+| Aeg ja piirkond | Kujunemislugu | Tõendi laad |
+| --- | --- | --- |
+| Ristiusueelne Alpi piirkond | Talvised maskid ja loomanahad võivad kajastada vanemaid kombeid. | Hüpotees; katkematu järjepidevus pole tõestatud. |
+| 11.–12. sajand, Euroopa | Nikolause liturgilised näitemängud annavad hilisemale rahvateatrile religioosse tausta. | Ajalooline kontekst, mitte Krampuse esmamainimine. |
+| 1582, Dießen, Baierimaa | Varane teade Perchti kombest. | Kirjalik viide seotud maskikombestikule; algallikas vajab kontrolli. |
+| 16.–18. sajand, katoliiklik Alpi piirkond | Vastureformatsiooni ja barokiajastu religioosne teater võis aidata kujundada pühaku ning karistava kuraditegelase rollijaotust. | Teadlaste tõlgendus; täpne levikutee pole kindel. |
+| 17.–19. sajand, Austria ja Baierimaa | Nikolause saatja kohalikud vormid ja nimetused, sealhulgas Bartl ja Krampe; kodukülastused ja moraaliõpetus. | Dokumenteeritud traditsioonide üldpilt; piirkondlikud dateeringud vajavad kontrolli. |
+| 1862, Ungari | Satiirilehe Krampuszok pealkiri. | Varane nimekasutuse viide, mitte tõend absoluutsest esmamainimisest. |
+| 19. sajandi lõpp, Austria | Nime ja tegelase levik ajakirjanduses ning postkaartidel. | Dokumenteeritud visuaalne kultuur, sh 1896. aasta illustratsioon. |
+| 2004–tänapäev | Postkaartide taasavastamine, rahvusvaheline meedia, rongkäigud ja turism. | Dokumenteeritud meedialoo pidepunktid; kasvukiirus pole mõõdetud. |
+
+**Kujunemise võimalik mehhanism:** kohalikud talvised maskikombed, katoliiklik pühakukultus ja religioosne kasvatus võisid eri piirkondades sulanduda. Vastureformatsioon on oluline uurimissuund, mitte tõend ühe kindla sünnikoha või -aasta kohta. Percht ja Krampus ei ole automaatselt sama tegelane. Nime hilisem levik ei tähenda, et varasemad nimetused kõikjal kadusid.
+
 ## Esmamainimine ja nime kujunemine
 
 Eristada tuleb Nikolause saatja traditsiooni ja nime Krampus esmamainimist. 11.–12. sajandi Nikolause näitemängud on religioosse teatri taust, mitte tõend Krampuse nime kasutamisest. Kärnteni muuseumi järgi esines kuradilaadne Nikolause saatja 17.–18. sajandil. Piirkondlikud nimetused nagu Bartl, Wubartl ja Krampe ei kadunud ühel kindlal aastal. Nimi Krampus saavutas laiemat tuntust 19. sajandi lõpu Viini meedia ja postkaartide kaudu. Kindel varane nimekuju on Ungari satiirilehe Krampuszok pealkiri 1862. aastast; absoluutne esmamainimine vajab veel kontrollimist. Nime etümoloogia pole üheselt kindel.
