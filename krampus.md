@@ -76,6 +76,24 @@ Varasemas uurimises leitud ORF-i 2025. aasta hinnang Salzburgi rühmade arvule (
 - [Pildikogu Im Museum](https://www.immuseum.at/dossiers/krampus)
 - [Google Trends](https://trends.google.com/trends/explore?date=2004-01-01%202026-12-01&q=Krampus)
 
+## Maski taga – rituaalne vabadus ja agressioon
+
+Goethe Instituudi intervjuus käsitlevad Al Ridenour ja teised vestluspartnerid Krampuse rongkäikude varjukülge: maski pakutavat anonüümsust, tavapäraste käitumispiiride ületamist, alkoholi ja agressiooni.
+
+Ridenouri kogemuse järgi annab kostüüm rituaalis osalejale loa käituda viisil, mis tavaelus oleks vastuvõetamatu. Hirmutamine, tagaajamine ja vitsalöögid võivad olla mängulised, kuid piir sümboolse ja tegeliku vägivalla vahel ei ole alati selge. Intervjuus räägitakse ka füüsilistest vigastustest. Alkohol ja grupikäitumine võivad riske võimendada.
+
+Sotsiaalantropoloog Matthäus Rest seostab rituaali ka Alpide turismipiirkondade sotsiaalsete pingetega: enne talvist turismihooaega, mil kohalikelt oodatakse külalislahkust ja professionaalsust, võib rongkäik pakkuda võimalust tavapärasest rollist väljuda. See on antropoloogiline tõlgendus, mitte tõend, et agressiooni väljendamine vähendaks hilisemat agressiivsust.
+
+Rituaalil on kaks külge: kogukondlik ühtekuuluvus, mänguline hirm ja ajutine normidest vabanemine ühelt poolt; soovimatu füüsiline kontakt, vigastused, laste tegelik hirm ning vastutustunde võimalik vähenemine teiselt poolt. Mask ei vabasta osalejat vastutusest.
+
+Funktsionaalseid paralleele võib otsida karnevalidest, Rooma saturnaalidest ja Eesti sanditamiskommetest. Need ei tõenda ühist ajaloolist päritolu.
+
+Intervjuu avab ka jõulude kohustusliku positiivsuse teema: Krampus võimaldab tunnistada, et pühadega võivad kaasneda pinged ja ebameeldivad emotsioonid.
+
+**Peatüki keskne küsimus:** kas Krampus aitab inimesel oma tumedama poolega toime tulla või annab talle õigustuse selle väljendamiseks teiste arvelt?
+
+Allikas: [Goethe-Institut – St. Nick’s Dark Counterpart](https://www.goethe.de/prj/tbp/en/eps/krm.html). Intervjuu sisaldab isiklikke kogemusi ja antropoloogilisi tõlgendusi, mitte süstemaatilist vägivallastatistikat. Enne avaldamist kontrollida kõnelejate täpsed omistused ja vigastuste kirjeldused algintervjuust.
+
 ## Tagasi Eesti jõulude juurde
 
 Eesti mardi-, kadri- ja jõulusantidega ühendab Krampust maskeerumine, külaskäik ning talvise pühadeaja rituaalsus. See on kultuuriline võrdlus, mitte väide ühisest päritolust. Jõulusokk ja Krampus võivad väliselt sarnaneda, kuid nende rollid pole samad.
