@@ -10,6 +10,10 @@ Kristlikus tõlgenduses ei ole Krampus pühakuga võrdväärne vastane: ta allub
 
 Krampuse eelkristlik päritolu on võimalik, kuid sarved ja loomanahad ei tõenda katkematut paganlikku traditsiooni. Eristada tuleb dokumenteeritud ajalugu ja hilisemaid päritoluteooriaid.
 
+## Esmamainimine ja nime kujunemine
+
+Eristada tuleb Nikolause saatja traditsiooni ja nime Krampus esmamainimist. 11.–12. sajandi Nikolause näitemängud on religioosse teatri taust, mitte tõend Krampuse nime kasutamisest. Kärnteni muuseumi järgi esines kuradilaadne Nikolause saatja 17.–18. sajandil. Piirkondlikud nimetused nagu Bartl, Wubartl ja Krampe ei kadunud ühel kindlal aastal. Nimi Krampus saavutas laiemat tuntust 19. sajandi lõpu Viini meedia ja postkaartide kaudu. Kindel varane nimekuju on Ungari satiirilehe Krampuszok pealkiri 1862. aastast; absoluutne esmamainimine vajab veel kontrollimist. Nime etümoloogia pole üheselt kindel.
+
 ## Lapsepõlv, hirm ja kuulekus
 
 19. sajandi lõpu kasvatuskultuuris oli kuulekusel ja enesedistsipliinil oluline koht. Füüsiline karistus oli laialt aktsepteeritud. Nikolause külaskäik muutis moraalse hinnangu nähtavaks: laps võis saada kiitust ja kingitusi või kogeda häbi ja karistuse hirmu.
@@ -41,6 +45,36 @@ Postkaardid näitavad seega mitte üksnes kasvatusideaale, vaid ka massikultuuri
 ## Rahvusromantism ja tänapäev
 
 19. ja 20. sajandi rahvapärimuse kogujad ning tõlgendajad otsisid talvistest maskikommetest muistseid juuri. Nende tõlgendused vajavad eraldi allikakriitikat. Tänapäeval on Krampuse jooksud, turism, filmid ja populaarne visuaalkultuur andnud tegelasele uusi tähendusi.
+
+## Pildikogu laiendamine
+
+Valida 6–8 pilti umbes 20–30 kandidaadi hulgast. Lisaks olemasolevale kahele pildile uurida järgmisi teoseid Viini muuseumi ja teiste Austria kogude kataloogidest:
+
+- 1874: Carl von Stur, Nikolomarkt des Floh – poliitiline satiir.
+- 1875: László Frecskay, Der Wenzel kommt – ühiskonnakriitika.
+- 1912: Arnold Nechansky, Wiener Werkstätte Krampuskarte – täiskasvanute huumor.
+- 1914: Karl Theodor Zelgeri sõjaaegne karikatuur.
+- 1915: Gleich hol ich alle Serben her – sõjapropaganda.
+- Ajaloolised flirtivad ja erootilise alatooniga postkaardid ning tänapäevane rongkäik.
+
+Need on pildikandidaadid, mitte lõplikult kontrollitud kataloogikirjed. Enne kasutamist kontrollida originaale ja õigusi. Al Ridenouri 2016. aasta raamat The Krampus and the Old, Dark Christmas on oluline taustallikas; raamatu täisteksti pole kontrollitud.
+
+## Krampuse teine tulemine: 2004–2026
+
+Monte Beauchamp avaldas vanu postkaarte ajakirjas Blab! aastatel 2000 ja 2002 ning koondas need 2004. aastal raamatusse. See oli murranguline etapp Krampuse rahvusvahelises taasavastamises. 2003. aastal ilmus Cameron Jamie dokumentaalfilm Kranky Klaus. 2010. aastate alguses tekkisid USA rongkäigud, 2015. aasta õudusfilm Krampus laiendas publikut ning 2024. aasta Red One tõi tegelase ka suure eelarvega jõulufilmi.
+
+2026. aastal eksisteerivad kõrvuti traditsioonilised kodukülastused, lasteüritused, turism, maskikunst ja täiskasvanute õudusmeelelahutus. Halloweeniga sarnane esteetika ei tähenda ühist ajaloolist päritolu. Muutuse keskne küsimus: kuidas sai kasvatuslikust hirmust vabatahtlik meelelahutus?
+
+Varasemas uurimises leitud ORF-i 2025. aasta hinnang Salzburgi rühmade arvule (2015 umbes 500; 2025 umbes 800–1000) vajab algartikli uuesti kontrollimist. Google Trendsi pikaajalist arvulist aegrida pole saadud; seega ei saa väita täpset ülemaailmset kasvuprotsenti. 2004 on dokumenteeritud meedialoo pöördepunkt, mitte statistiliselt tõestatud kasvukõvera algus.
+
+### Täiendavad allikad
+
+- [Library of Congress, Stephen Winick, 2025](https://blogs.loc.gov/folklife/2025/12/krampus-origins-and-development-of-a-winter-devil/)
+- [EthnoScripts – uurimus nime ja postkaardikultuuri levikust](https://epub.sub.uni-hamburg.de/epub/volltexte/2021/120487/pdf/1236_Artikeltext_3246_1_10_20180813.pdf)
+- [Ungari Krampuse ajaloo käsitlus, Hungarian Studies Yearbook](https://real-j.mtak.hu/27740/1/HSY_2020.pdf)
+- [Kärnteni muuseum – Krampusbrauchtum](https://landesmuseum.ktn.gv.at/DE/repos/files/landesmuseum/DATEIEN/Aktuelles/LMK-ZW-Krampus.pdf)
+- [Pildikogu Im Museum](https://www.immuseum.at/dossiers/krampus)
+- [Google Trends](https://trends.google.com/trends/explore?date=2004-01-01%202026-12-01&q=Krampus)
 
 ## Tagasi Eesti jõulude juurde
 
