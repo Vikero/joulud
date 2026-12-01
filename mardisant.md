@@ -78,6 +78,22 @@ Martin Luther sündis 10. novembril 1483 ja ristiti järgmisel päeval, Martinus
 
 Konkreetsete arhiivikirjete, keskaegsete arveraamatute ja pildiõiguste kontroll jääb enne avaldamist teha. Üldised portaalilingid on otsingu lähtekohad, mitte täpsed viited üksikväidetele.
 
+## Elujõulisus ja arengusuund
+
+Mardipäeva puhul tuleb eristada kombe ajalooliste funktsioonide hääbumist ja sanditamise enda elujõulisust. Viljakusmaagia, hingedeaja uskumused ning täiskasvanud külanoorte rituaalne külaskäik on suuresti taandunud, kuid laste ja perede sanditamine elab edasi.
+
+Tänapäevane mardipäev paikneb spontaanse rahvakombe ja teadlikult hoitava kultuuripärandi vahel. Eesti Folkloorinõukogu 2018. aastal algatatud kampaania „Hakkame santima!“ aitab kommet edasi anda ja osalejaid loendada. Varasemas uurimises leitud registreerimisandmed (mardi- ja kadrisandid kokku) olid 2022. aastal 4261 ja 2024. aastal 5670; 2024. aastal oli väidetavalt 76% osalejatest lapsed. Need arvud vajavad algallikast kontrollimist ning vabatahtliku registreerimise kasv ei tõenda kogu elanikkonna osalusmäära kasvu.
+
+Lukustatud trepikojad, muutunud naabrussuhted ja meelelahutusharjumused võivad vähendada spontaanse sanditamise võimalusi. Koolid, lasteaiad, pered ja kultuuriasutused aitavad kommet edasi kanda. Institutsionaalne toetus ei tähenda iseenesest, et komme oleks hääbumas.
+
+Võrdluses Krampusega on huvitav erinevus: Krampuse tänapäevane rahvusvaheline levik toetub muu hulgas täiskasvanute meelelahutusele, turismile ja massikultuurile; Eesti mardisanditamine on rohkem seotud kohaliku kogukonna, laste ja kultuuripärandi edasiandmisega.
+
+Elujõulisuse hindamisel jälgida spontaanset osalemist, põlvkondadevahelist edasikandumist, kombe kohanemist ning sõltuvust korraldatud üritustest. Keskne küsimus on, kas sanditamine pakub osalejatele tänapäeval iseseisvat väärtust või toimub eeskätt pärandi säilitamise eesmärgil.
+
+Esialgne hinnang: mardipäev on elav, kuid aktiivselt hoitav ja kohanev komme. Üleriigilise pikaajalise osalusuuringuta ei saa kindlalt väita, kas komme tervikuna kasvab või kahaneb.
+
+Allikate kontrollimiseks: [Eesti Folkloorinõukogu](https://folkloorinoukogu.ee/), [Hakkame santima!](https://hakkamesantima.ee/) ja [Eesti Rahvakultuuri Keskus](https://rahvakultuur.ee/).
+
 ## Euroopa laiem kontekst
 
 Vt [Euroopa talvised maskikombed – mardipäevast vastlapäevani](talvised-maskikombed.md), sh Silvesterchläuse, Tirooli vastlakarnevalid, Bulgaaria ja Rumeenia maskikombed ning nimetuste taust.
