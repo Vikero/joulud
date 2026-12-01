@@ -77,3 +77,7 @@ Martin Luther sündis 10. novembril 1483 ja ristiti järgmisel päeval, Martinus
 - [Eesti etümoloogiasõnaraamat](https://www.eki.ee/dict/ety/)
 
 Konkreetsete arhiivikirjete, keskaegsete arveraamatute ja pildiõiguste kontroll jääb enne avaldamist teha. Üldised portaalilingid on otsingu lähtekohad, mitte täpsed viited üksikväidetele.
+
+## Euroopa laiem kontekst
+
+Vt [Euroopa talvised maskikombed – mardipäevast vastlapäevani](talvised-maskikombed.md), sh Silvesterchläuse, Tirooli vastlakarnevalid, Bulgaaria ja Rumeenia maskikombed ning nimetuste taust.
