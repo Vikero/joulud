@@ -133,3 +133,7 @@ Animatsiooni idee: ajaloolise illustratsiooni tagasihoidlik liikumine, säilitad
 - [Wikimedia Commons – Krampus-Postkarte um 1900](https://commons.wikimedia.org/wiki/File:Krampus-Postkarte_um_1900.jpg)
 
 Enne avaldamist kontrollida algallikatest josefinistliku kriitika täpne sõnastus, Gustav Gugitzi 1907. aasta kasvatusalane tähelepanek, 1925. aasta laste kirjeldused ning 1953. aasta kampaania. Kontrollida ka kummagi pildi õigusteavet ja salvestada avaldamiseks sobivad originaalid kohalikku assets-kausta.
+
+## Euroopa laiem kontekst
+
+Vt [Euroopa talvised maskikombed – mardipäevast vastlapäevani](talvised-maskikombed.md), sh Silvesterchläuse, Tirooli vastlakarnevalid, Bulgaaria ja Rumeenia maskikombed ning nimetuste taust.
