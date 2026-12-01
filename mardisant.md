@@ -10,6 +10,35 @@ Keskaegses Eestis oli Martinuse kultus tuntud. Martinusele pühitsetud kirikute 
 
 15. sajandi lõpu ja 16. sajandi Tallinna rae arveraamatute kohta on uurimustes kirjeldatud mardipäeva hanesöömist, muusikat ja pidustusi. Mustpeade vennaskonna Martinuse kultus väärib eraldi uurimist. Need viited tõendavad mardipäeva tähistamist, mitte veel eestlaste mardisanditamist.
 
+## Päritolu ja kujunemislugu
+
+| Aeg ja piirkond | Kujunemislugu | Tõendi laad |
+| --- | --- | --- |
+| Ristiusueelne läänemeresoome kultuuriruum | Hingedeaeg, majandusaasta lõpp, viljakusmaagia ja loomamaskid kui võimalikud vanemad kihid. | Folkloristlik rekonstruktsioon; otsene järjepidevus pole tõestatud. |
+| 4. sajand, Gallia | Tours'i Martinuse elu ja hilisem pühakukultus. | Ajalooline religioosne taust. |
+| 13.–15. sajand, Eesti | Katoliiklik pühakukalender ja kohalikud kombed võisid sulanduda. Ülo Tedrele omistatud mardi- ja kadriperekondade dateering sellesse perioodi. | Teadlase rekonstruktsioon; täpne viide vajab kontrolli. |
+| 15. sajandi lõpp – 16. sajand, Tallinn | Mardipäeva pidustused linna arveraamatute põhjal. | Kirjalik tõend pühade tähistamisest, mitte sanditamisest; täpsed arhiiviviited vajavad kontrolli. |
+| 1840, Eesti | Das Inlandi kirjeldus maskeeritud noormeeste andide kogumisest. | Varane kirjalik teade sanditamisest; originaal vajab kontrolli. |
+| 19. sajandi teine pool – 20. sajand | Külanoorte kombestiku muutumine, osalejate ringi laienemine ja hilisem laste sanditamine. | Rahvaluulekogude põhjal uuritav areng; piirkondlikud erinevused. |
+
+### Kuidas pühakust sai sant?
+
+Sõna sant seostatakse alamsaksa sõnaga sante ning ladina sanctus'ega (püha); inglise ja prantsuse saint on sama ladina tüvega. Eesti keeles kujunesid kerjuse ja sanditaja tähendused. Martinuse mantlijagamise legend loob huvitava sisulise paralleeli, kuid ei tõenda sõna tähendusmuutuse täpset mehhanismi.
+
+Kultuuriline sulandumine ehk sünkretism on võimalik seletus: kohalikud hingedeaja ja viljakusega seotud kombed võisid saada kristliku nime ja kalendrilise raami. Eesti traditsiooni omanäolisus ei eelda kõigi selle elementide kohalikku päritolu. Samas tuleb arvestada ka Oskar Looritsale omistatud germaani kultuurilaenu seletusega. Täpne levikutee linnade, kirikute ja mõisate kaudu on uurimisküsimus, mitte kinnitatud fakt.
+
+### Mall Hiiemäe ja Ülo Tedre uurimissuunad
+
+Hiiemäe käsitluses väärivad tähelepanu majandusaasta lõpp, hingedeaeg ning mardiperekonna võimalik seos esivanemate kujutamisega. Tedre keskaegne dateering on rekonstruktsioon. Mõlema autori täpsed sõnastused ja leheküljed tuleb kontrollida enne avaldamist.
+
+Sanditamise varjukülge näitavad Järva-Madise pärimusteated maskide ärakasutamisest röövimiseks ja kogutud linnastest õlle valmistamisest ning Kanepi teade ukse ette puude kuhjamisest. Need üksikjuhtumid ei näita nähtuse üldist sagedust. Võrdlus Krampuse rituaalse agressiooniga on funktsionaalne, mitte geneetiline.
+
+Allikad edasiseks kontrolliks:
+- Mall Hiiemäe, Eesti rahvakalender VI (1994).
+- [Sanditamise ajalooline taust](https://rahvakultuur.ee/wp-content/uploads/2024/12/Sanditamine-_ajalooline-taust.pdf).
+- [Järva-Madise pärimusteated](https://rahvakultuur.ee/wp-content/uploads/2020/03/Mardip%C3%A4eva-materjalid-ERA-ST-J%C3%A4rva-Madise-khk-kohta.pdf).
+- [Eesti etümoloogiasõnaraamat: sant](https://www.eki.ee/dict/ety/index.cgi?Q=sant).
+
 ## Varaseimad kirjalikud jäljed
 
 Praeguse uurimise käigus tuvastatud varane konkreetne viide on Das Inland, 11. november 1840, nr 46, lk 731, artikkel Bettel-Martine und Bettel-Catharinen. Eesti Rahvakultuuri Keskuse vahendatud tõlke järgi kirjeldatakse seal eestlaste ammust kommet, mille kohaselt noormehed mardiõhtul maskeeritult ringi käisid ja ande kogusid. Originaallehekülg tuleb leida ja bibliograafia kinnitada. Allika sõnastus osutab juba väljakujunenud traditsioonile, kuid ei anna selle tekkeaastat.
